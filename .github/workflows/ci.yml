@@ -1,0 +1,23 @@
+name: server health pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test-health-endpoint:
+    runs-on: ubuntu-lastest
+
+    steps:
+      - name: load repo
+        uses: actions/checkout@v4
+
+      - name: build image and run container
+        run: bash run_countainer.sh
+
+      - name: sleep for 2 seconds
+        run: sleep 2
+
+      - name: curl test
+        run: curl localhost:4000/health
