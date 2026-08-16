@@ -32,11 +32,11 @@ const server = http.createServer(async (req, res) => {
 });
 
 pool.query("SELECT current_database()").then((response) => {
-	console.log(response);
-
-	server.listen(PORT, () => {
-		console.log(`Server is listening on port ${PORT}`);
-	});
+	console.log("Database is working at", response);
 }).catch((err) => {
 	console.log(err)
+});
+
+server.listen(PORT, () => {
+	console.log(`Server is listening on port ${PORT}`);
 });
