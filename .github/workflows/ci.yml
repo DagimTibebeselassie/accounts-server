@@ -7,14 +7,14 @@ on:
 
 jobs:
   test-health-endpoint:
-    runs-on: ubuntu-lastest
+    runs-on: ubuntu-latest
 
     steps:
       - name: load repo
         uses: actions/checkout@v4
 
       - name: build image and run container
-        run: bash run_countainer.sh
+        run: bash run_container.sh
 
       - name: sleep for 2 seconds
         run: sleep 2
